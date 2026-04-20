@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Bot - Employee Records</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar / Analytics Panel -->
+        <aside class="sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-robot"></i>
+                <h1>HR Bot</h1>
+            </div>
+            
+            <div class="analytics-panel">
+                <h3><i class="fa-solid fa-chart-pie"></i> Quick Stats</h3>
+                <div class="stat-card">
+                    <span class="stat-label">Total Employees</span>
+                    <span class="stat-value" id="stat-total">-</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Avg Salary</span>
+                    <span class="stat-value" id="stat-avg-salary">-</span>
+                </div>
+            </div>
+
+            <div class="quick-commands">
+                <h3><i class="fa-solid fa-bolt"></i> Quick Commands</h3>
+                <button class="cmd-btn" data-cmd="show all employees">List All</button>
+                <button class="cmd-btn" data-cmd="analytics">Analytics</button>
+                <button class="cmd-btn" data-cmd="help">Help</button>
+            </div>
+
+            <div class="sidebar-footer">
+                <button id="settings-btn" class="icon-btn" title="Settings"><i class="fa-solid fa-gear"></i></button>
+                <button id="export-btn" class="icon-btn" title="Export CSV"><i class="fa-solid fa-download"></i></button>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-main">
+            <header class="chat-header">
+                <div class="header-info">
+                    <h2>Employee Management Assistant</h2>
+                    <span class="status-indicator">
+                        <span class="dot" id="connection-dot"></span>
+                        <span id="connection-status">Connecting to Sheet...</span>
+                    </span>
+                </div>
+            </header>
+
+            <div class="chat-container" id="chat-container">
+                <!-- Chat messages will be injected here -->
+                <div class="message bot-message">
+                    <div class="message-content">
+                        Hello! I'm HR Bot 🤖. I can help you manage employee records, salaries, and departments. Try asking me "show all employees" or "help".
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-area">
+                <form id="chat-form">
+                    <input type="text" id="chat-input" placeholder="Type your command here (e.g. 'show details of Yash')..." autocomplete="off" required>
+                    <button type="submit" id="send-btn"><i class="fa-solid fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <!-- Setup Modal -->
+    <div class="modal" id="setup-modal">
+        <div class="modal-content">
+            <h2><i class="fa-solid fa-key"></i> Setup Configuration</h2>
+            <p>Please enter your API Key and Sheet ID. You can also provide an OAuth token for write access.</p>
+            
+            <div class="form-group">
+                <label for="api-key">Google API Key</label>
+                <input type="password" id="api-key" placeholder="AIzaSy...">
+            </div>
+            
+            <div class="form-group">
+                <label for="sheet-id">Google Sheet ID</label>
+                <input type="text" id="sheet-id" value="1VpNNc4QyBwg2eWIFFzviz6ECLIEtcqbG5Hw-2-UXA-4">
+            </div>
+
+            <div class="form-group">
+                <label for="oauth-token">OAuth Bearer Token (Optional, for writes)</label>
+                <input type="password" id="oauth-token" placeholder="ya29...">
+                <small>Leave blank for read-only via API key.</small>
+            </div>
+
+            <button id="save-setup" class="primary-btn">Save & Connect</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="./js/sheets.js"></script>
+    <script src="./js/analytics.js"></script>
+    <script src="./js/chatbot.js"></script>
+    <script src="./js/app.js"></script>
+</body>
+</html>
